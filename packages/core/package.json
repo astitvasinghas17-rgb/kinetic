@@ -1,0 +1,54 @@
+{
+  "name": "kinetic-motion",
+  "version": "0.1.0",
+  "description": "Dependency-free parser and compiler for the Kinetic motion engine",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/astitvasinghas17-rgb/kinetic.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "motion",
+    "timeline",
+    "typescript",
+    "dsl"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./runtime": {
+      "import": {
+        "types": "./dist/runtime-entry.d.ts",
+        "default": "./dist/runtime-entry.js"
+      },
+      "require": {
+        "types": "./dist/runtime-entry.d.cts",
+        "default": "./dist/runtime-entry.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && tsup src/runtime-entry.ts --format esm,cjs --dts"
+  }
+}

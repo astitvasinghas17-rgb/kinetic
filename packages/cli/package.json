@@ -1,0 +1,62 @@
+{
+  "name": "kinetic-motion-cli",
+  "version": "0.1.0",
+  "description": "Command-line compiler and deterministic renderer for Kinetic scenes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/astitvasinghas17-rgb/kinetic.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "motion",
+    "cli",
+    "compiler",
+    "renderer"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "main": "./dist/commands.cjs",
+  "module": "./dist/commands.js",
+  "types": "./dist/commands.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/commands.d.ts",
+        "default": "./dist/commands.js"
+      },
+      "require": {
+        "types": "./dist/commands.d.cts",
+        "default": "./dist/commands.cjs"
+      }
+    }
+  },
+  "bin": {
+    "kinetic": "./dist/cli.js"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup --config tsup.config.ts"
+  },
+  "devDependencies": {
+    "playwright": "1.55.1"
+  },
+  "dependencies": {
+    "kinetic-motion": "workspace:*",
+    "kinetic-motion-render-canvas": "workspace:*"
+  },
+  "peerDependencies": {
+    "playwright": "^1.55.1"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

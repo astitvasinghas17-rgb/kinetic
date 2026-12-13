@@ -1,0 +1,56 @@
+name: Deploy playground and docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VITE_BASE_PATH: /${{ github.event.repository.name }}/playground/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/configure-pages@v5
+      - run: corepack enable
+      - run: corepack pnpm install --frozen-lockfile
+      - run: corepack pnpm build
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p site/docs site/playground
+          cp apps/docs/landing.html site/index.html
+          cp apps/docs/styles.css site/styles.css
+          cp apps/docs/styles.css site/docs/styles.css
+          for page in apps/docs/*.html; do
+            [ "$page" = "apps/docs/landing.html" ] || cp "$page" site/docs/
+          done
+          cp apps/playground/dist/apps/playground/index.html site/playground/index.html
+          cp -R apps/playground/dist/assets site/playground/assets
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

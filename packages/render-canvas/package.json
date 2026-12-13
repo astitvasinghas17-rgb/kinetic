@@ -1,0 +1,48 @@
+{
+  "name": "kinetic-motion-render-canvas",
+  "version": "0.1.0",
+  "description": "Canvas2D renderer for Kinetic scenes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/astitvasinghas17-rgb/kinetic.git",
+    "directory": "packages/render-canvas"
+  },
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "canvas",
+    "2d",
+    "motion",
+    "renderer"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./browser": "./dist/browser/browser-entry.global.js"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && tsup --config tsup.browser.config.ts"
+  },
+  "dependencies": {
+    "kinetic-motion": "workspace:*"
+  }
+}

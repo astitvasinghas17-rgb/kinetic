@@ -1,0 +1,8 @@
+scene spring-card 320x180 {
+  shape card = rect(x: 92, y: 44, w: 136, h: 92, radius: 18, fill: rebeccapurple, scale: 1)
+  timeline main {
+    loop(2, yoyo) {
+      0s card : scale 1 -> 1.12 over 0.35s ease(spring(stiffness: 180, damping: 14))
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Kinetic Playground</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Kinetic Playground home">
+          <span class="brand-mark">K</span>
+          <span>Kinetic <span class="brand-muted">Playground</span></span>
+        </a>
+        <div class="top-actions">
+          <label class="example-picker">
+            <span>Scene</span>
+            <select id="example-select" aria-label="Load example scene"></select>
+          </label>
+          <button
+            id="theme-toggle"
+            class="icon-button"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            ◐
+          </button>
+          <button id="share-button" class="button button-secondary" type="button">
+            Share scene
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="editor-panel" aria-label="Kinetic scene editor">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">AUTHOR</p>
+              <h1>Scene source</h1>
+            </div>
+            <span class="language-pill">.kin</span>
+          </div>
+          <div id="editor" class="editor-frame"></div>
+          <div id="status" class="status-line" role="status">Ready</div>
+        </section>
+
+        <section class="preview-panel" aria-label="Live scene preview">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PREVIEW</p>
+              <h2>Canvas output</h2>
+            </div>
+            <span id="scene-name" class="scene-name">scene</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="preview-canvas" width="360" height="240"></canvas>
+          </div>
+          <div class="timeline-controls">
+            <div class="transport">
+              <button id="play-button" class="button button-primary" type="button">Play</button>
+              <label class="speed-control">
+                <span>Speed</span>
+                <select id="speed-select" aria-label="Playback speed">
+                  <option value="0.5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+              <output id="time-readout" for="playhead">0.00s</output>
+            </div>
+            <div class="scrubber">
+              <div id="label-markers" class="label-markers" aria-label="Timeline labels"></div>
+              <input
+                id="playhead"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0"
+                aria-label="Timeline playhead"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <span>Deterministic motion, editable in real time.</span>
+        <a href="https://github.com/" rel="noreferrer">Kinetic DSL</a>
+      </footer>
+    </div>
+    <script type="module" src="/apps/playground/src/main.ts"></script>
+  </body>
+</html>

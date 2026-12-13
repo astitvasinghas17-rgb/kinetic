@@ -1,0 +1,9 @@
+scene product 320x180 {
+  shape backdrop = rect(x: 24, y: 24, w: 272, h: 132, radius: 18, fill: #e0f2fe)
+  image artwork = image(src: "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20width='120'%20height='120'%20rx='24'%20fill='%2338bdf8'/%3E%3Ccircle%20cx='60'%20cy='60'%20r='30'%20fill='%23f8fafc'/%3E%3C/svg%3E", x: 48, y: 42, w: 96, h: 96, radius: 18, opacity: 1)
+  text caption = "Kinetic Studio" (x: 164, y: 68, size: 18, fill: #0c4a6e)
+  timeline main {
+    0s artwork : scale 0.85 -> 1 over 0.5s ease(outCubic)
+    0.1s caption : opacity 0 -> 1 over 0.4s
+  }
+}

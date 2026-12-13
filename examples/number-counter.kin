@@ -1,0 +1,12 @@
+// Workaround: the label stays fixed; binding animated numeric values into text is unsupported.
+scene number-counter 360x240 {
+  shape panel = rect(x: 48, y: 46, w: 264, h: 148, radius: 20, fill: #0f172a)
+  text label = "TOTAL REACH" (x: 72, y: 70, size: 11, fill: #94a3b8)
+  text value = "12,480" (x: 72, y: 92, size: 42, fill: #f8fafc)
+  text unit = "people this month" (x: 74, y: 145, size: 13, fill: #67e8f9)
+  shape track = rect(x: 72, y: 170, w: 216, h: 6, radius: 3, fill: #334155)
+  shape progress = rect(x: 72, y: 170, w: 0, h: 6, radius: 3, fill: #22d3ee)
+  timeline main {
+    0s progress : width 0 -> 188 over 1s ease(outCubic)
+  }
+}

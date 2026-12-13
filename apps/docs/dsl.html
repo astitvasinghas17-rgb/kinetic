@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DSL reference — Kinetic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">Kinetic</a>
+      <nav aria-label="Main navigation">
+        <a href="./concepts.html">Concepts</a><a href="./dsl.html">DSL</a
+        ><a href="./api.html">JS API</a><a href="./cli.html">CLI</a
+        ><a href="./recipes.html">Recipes</a><a href="./how-it-works.html">How it works</a>
+      </nav>
+    </header>
+    <main class="content">
+      <p class="eyebrow">DSL reference</p>
+      <h1>Write down the scene and its timing.</h1>
+      <pre><code>scene hero 1280x720 {
+  shape card = rect(w: 320, h: 200, radius: 16, fill: #111)
+  text title = "Hello" (size: 48, fill: #fff)
+  image mark = image(src: "logo.svg", w: 48, h: 48)
+
+  timeline main(colorSpace: srgb) {
+    label intro = 0s
+    intro card : opacity 0 -> 1, y 40 -> 0 over 0.6s ease(outCubic)
+    at(card.end + 0.3s) title : opacity 0 -> 1 over 0.4s
+    loop(2, yoyo) { 0s card : rotate 0 -> 360 over 1.2s }
+  }
+}</code></pre>
+      <h2>Objects and properties</h2>
+      <p>
+        Declare <code>shape</code>, <code>text</code>, or <code>image</code> objects. Animatable
+        properties are x, y, scale, rotate, opacity, fill, width, height, radius, and blur.
+      </p>
+      <h2>Time and grouping</h2>
+      <p>
+        Use seconds such as <code>0.5s</code>, labels, or <code>object.start</code>/<code
+          >object.end</code
+        >
+        with a signed offset. Groups organize statements without shifting their time. Staggers
+        expand per item and nested offsets add together.
+      </p>
+      <h2>Easing</h2>
+      <p>
+        Curves include linear, in/out/inOut quad, cubic, quart, expo, and back families. Spring
+        easing uses an analytic spring response and is mapped to settle at the transition duration.
+      </p>
+      <h2>Colors</h2>
+      <p>
+        Hex, rgb(), rgba(), and named colors are parsed at compile time. The default is
+        premultiplied-alpha sRGB interpolation: black to white at halfway is channel 0.5 (about
+        #808080). Use <code>colorSpace: linear-srgb</code> for a linear-light midpoint near #bcbcbc.
+        These serialized choices are Kinetic timeline behavior, not CSS gradient behavior.
+      </p>
+      <h2>Limits</h2>
+      <p>
+        Nested time expressions and object-boundary references inside loop bodies are rejected. Text
+        content is static, and timelines do not yet react to pointer or hover triggers. See the
+        <a href="https://github.com/astitvasinghas17-rgb/kinetic/blob/main/docs/roadmap-dsl.md"
+          >language roadmap</a
+        >.
+      </p>
+      <p><a href="./index.html">← Documentation home</a></p>
+    </main>
+  </body>
+</html>

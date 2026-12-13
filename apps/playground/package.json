@@ -1,0 +1,23 @@
+{
+  "name": "@kinetic-motion/playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.ts --host 127.0.0.1",
+    "build": "vite build --config vite.config.ts"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "kinetic-motion-render-canvas": "workspace:*",
+    "@lezer/highlight": "^1.2.5",
+    "kinetic-motion": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

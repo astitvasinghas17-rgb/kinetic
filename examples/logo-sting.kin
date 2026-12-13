@@ -1,0 +1,13 @@
+// Faithful example: timed shape and text transforms are supported.
+scene logo-sting 360x240 {
+  shape tile = rect(x: 142, y: 50, w: 76, h: 76, radius: 22, fill: #2563eb, scale: 0.55, rotate: -18, opacity: 0)
+  text mark = "K" (x: 166, y: 66, size: 42, fill: #fff, scale: 0.65, opacity: 0)
+  text wordmark = "KINETIC" (x: 118, y: 150, size: 18, fill: #0f172a, opacity: 0)
+  text tagline = "MOTION, MADE CLEAR" (x: 119, y: 176, size: 9, fill: #64748b, opacity: 0)
+  timeline main {
+    0s tile : scale 0.55 -> 1, rotate -18 -> 0, opacity 0 -> 1 over 0.55s ease(outBack)
+    0.12s mark : scale 0.65 -> 1, opacity 0 -> 1 over 0.4s ease(outCubic)
+    0.28s wordmark : y 164 -> 150, opacity 0 -> 1 over 0.38s ease(outCubic)
+    0.38s tagline : y 185 -> 176, opacity 0 -> 1 over 0.3s
+  }
+}

@@ -1,0 +1,11 @@
+// Faithful example: timed text position and opacity animations are supported.
+scene text-reveal 360x240 {
+  shape panel = rect(x: 28, y: 48, w: 304, h: 144, radius: 20, fill: #111827)
+  shape accent = rect(x: 52, y: 74, w: 4, h: 72, radius: 2, fill: #22d3ee)
+  text eyebrow = "A SMALL IDEA, IN MOTION" (x: 72, y: 78, size: 11, fill: #67e8f9, opacity: 0)
+  text title = "Make every\nmoment count." (x: 72, y: 104, size: 25, fill: #f8fafc, opacity: 0)
+  timeline main {
+    0s eyebrow : y 88 -> 78, opacity 0 -> 1 over 0.35s ease(outCubic)
+    0.12s title : y 126 -> 104, opacity 0 -> 1 over 0.55s ease(outCubic)
+  }
+}

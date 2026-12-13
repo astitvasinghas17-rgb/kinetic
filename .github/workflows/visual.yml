@@ -1,0 +1,42 @@
+name: Canvas visual tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate-snapshots:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    container: mcr.microsoft.com/playwright:v1.55.1-jammy
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: corepack enable && corepack pnpm install --frozen-lockfile
+      - name: Build workspace
+        run: corepack pnpm build
+      - name: Remove platform-specific baselines
+        run: rm -f packages/render-canvas/renderer.visual.spec.ts-snapshots/*-win32.png
+      - name: Regenerate snapshots
+        run: corepack pnpm exec playwright test -c packages/render-canvas/playwright.config.ts --update-snapshots
+      - name: Upload regenerated snapshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-1.55.1-jammy-linux-snapshots
+          path: |
+            packages/render-canvas/renderer.visual.spec.ts-snapshots/*.png
+          if-no-files-found: error
+      - name: Open snapshot update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/linux-playwright-snapshots
+          delete-branch: true
+          add-paths: packages/render-canvas/renderer.visual.spec.ts-snapshots
+          commit-message: "test: regenerate Linux visual snapshots"
+          title: "test: regenerate Linux visual snapshots"
+          body: "Regenerated Playwright 1.55.1 baselines inside mcr.microsoft.com/playwright:v1.55.1-jammy."

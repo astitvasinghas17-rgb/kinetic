@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concepts — Kinetic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">Kinetic</a>
+      <nav aria-label="Main navigation">
+        <a href="./concepts.html">Concepts</a><a href="./dsl.html">DSL</a
+        ><a href="./api.html">JS API</a><a href="./cli.html">CLI</a
+        ><a href="./recipes.html">Recipes</a><a href="./how-it-works.html">How it works</a>
+      </nav>
+    </header>
+    <main class="content">
+      <p class="eyebrow">Concepts</p>
+      <h1>A scene is data, time is an input.</h1>
+      <h2>Scene and drawable objects</h2>
+      <p>
+        A scene has logical dimensions and objects such as rectangles, text, or images. Objects hold
+        starting properties; timelines describe their changes.
+      </p>
+      <h2>Timelines and tracks</h2>
+      <p>
+        A timeline groups labels, property transitions, loops, and staggers. Compilation resolves
+        timing references and serializes tracks into a versioned IR.
+      </p>
+      <h2>Pure sampling</h2>
+      <p>
+        <code>sampleScene(ir, time)</code> returns the state for that exact time. Earlier playback
+        or seeks do not affect the result. For repeated frame sampling, create a sampler once and
+        reuse its typed-array state with <code>sampleInto()</code>.
+      </p>
+      <h2>Playback and rendering are separate</h2>
+      <p>
+        The scheduler controls a clock and emits lifecycle events. The Canvas2D renderer reads
+        sampled state; it does not own the timeline or mutate the sample.
+      </p>
+      <h2>Loops and export duration</h2>
+      <p>
+        Loop metadata is retained in IR and evaluated by modulo time. An infinite loop has no finite
+        end unless its timeline declares an explicit duration, which is required for bounded export.
+      </p>
+      <h2>Reduced motion</h2>
+      <p>
+        Hosts may call <code>sampleReducedMotionScene(ir)</code> after detecting the user
+        preference. It does not read browser globals: finite timelines return their final state and
+        unbounded timelines return their initial pose.
+      </p>
+      <p><a href="./index.html">← Documentation home</a></p>
+    </main>
+  </body>
+</html>

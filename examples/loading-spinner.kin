@@ -1,0 +1,23 @@
+// Faithful example: infinite rotation and opacity are supported by the current DSL.
+scene spinner 320x180 {
+  shape spoke0 = rect(x: 155, y: 28, w: 10, h: 36, radius: 5, fill: #38bdf8)
+  shape spoke1 = rect(x: 197, y: 39, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.85)
+  shape spoke2 = rect(x: 226, y: 70, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.7)
+  shape spoke3 = rect(x: 238, y: 112, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.55)
+  shape spoke4 = rect(x: 155, y: 116, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.4)
+  shape spoke5 = rect(x: 113, y: 112, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.3)
+  shape spoke6 = rect(x: 84, y: 70, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.2)
+  shape spoke7 = rect(x: 113, y: 39, w: 10, h: 36, radius: 5, fill: #38bdf8, opacity: 0.12)
+  timeline main {
+    loop(infinite) {
+      0s spoke0 : rotate 0 -> 360 over 1s
+      0s spoke1 : rotate 45 -> 405 over 1s
+      0s spoke2 : rotate 90 -> 450 over 1s
+      0s spoke3 : rotate 135 -> 495 over 1s
+      0s spoke4 : rotate 180 -> 540 over 1s
+      0s spoke5 : rotate 225 -> 585 over 1s
+      0s spoke6 : rotate 270 -> 630 over 1s
+      0s spoke7 : rotate 315 -> 675 over 1s
+    }
+  }
+}

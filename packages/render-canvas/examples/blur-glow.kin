@@ -1,0 +1,7 @@
+scene blur-glow 320x180 {
+  shape glow = rect(x: 96, y: 38, w: 128, h: 104, radius: 32, fill: #38bdf8, blur: 14, opacity: 0.5)
+  shape card = rect(x: 112, y: 50, w: 96, h: 80, radius: 18, fill: #0f172a)
+  timeline main {
+    0s glow : scale 0.85 -> 1.15, opacity 0.2 -> 0.65 over 0.7s ease(inOutCubic)
+  }
+}

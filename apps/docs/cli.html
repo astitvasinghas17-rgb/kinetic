@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CLI — Kinetic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">Kinetic</a>
+      <nav aria-label="Main navigation">
+        <a href="./concepts.html">Concepts</a><a href="./dsl.html">DSL</a
+        ><a href="./api.html">JS API</a><a href="./cli.html">CLI</a
+        ><a href="./recipes.html">Recipes</a><a href="./how-it-works.html">How it works</a>
+      </nav>
+    </header>
+    <main class="content">
+      <p class="eyebrow">Command line</p>
+      <h1>Validate, compile, and export.</h1>
+      <p>Install <code>kinetic-motion-cli</code>. The executable is named <code>kinetic</code>.</p>
+      <h2>Check and compile</h2>
+      <pre><code>kinetic check examples/loading-spinner.kin
+kinetic compile examples/loading-spinner.kin -o out/scene.json</code></pre>
+      <p>Errors report source line, column, and a suggested fix. Failed commands exit non-zero.</p>
+      <h2>Export (experimental)</h2>
+      <pre><code>kinetic export examples/loading-spinner.kin --format png-sequence --fps 30 --duration 2s</code></pre>
+      <p>
+        PNG sequence is primary. Sampling uses <code>frameIndex / fps</code>, not wall-clock time.
+        An infinite timeline requires <code>--duration</code>. GIF and MP4 encoding require FFmpeg
+        on PATH and report a clear error if it is missing.
+      </p>
+      <h2>Browser setup</h2>
+      <p>
+        Playwright is an optional peer used only by export. For a global CLI, install it with
+        <code>npm install --global kinetic-motion-cli playwright</code>; for a local project, use
+        <code>npm install --save-dev playwright</code>. Install Chromium with
+        <code>npx playwright install chromium</code>. The <code>check</code> and
+        <code>compile</code> commands do not require Playwright.
+      </p>
+      <p><a href="./index.html">← Documentation home</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+scene text-reveal 320x180 {
+  shape panel = rect(x: 24, y: 38, w: 272, h: 104, radius: 16, fill: #111827)
+  text title = "Motion, made clear" (x: 46, y: 68, size: 22, fill: #f8fafc, opacity: 0)
+  timeline main {
+    0s title : y 82 -> 68, opacity 0 -> 1 over 0.7s ease(outCubic)
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+packages/*/dist/
+coverage/
+**/test-results/
+**/playwright-report/
+.pnpm-store/

@@ -1,0 +1,10 @@
+scene staggered 320x180 {
+  shape cardA = rect(x: 32, y: 56, w: 72, h: 72, radius: 12, fill: #60a5fa, opacity: 0)
+  shape cardB = rect(x: 124, y: 56, w: 72, h: 72, radius: 12, fill: #818cf8, opacity: 0)
+  shape cardC = rect(x: 216, y: 56, w: 72, h: 72, radius: 12, fill: #c084fc, opacity: 0)
+  timeline main {
+    stagger([cardA, cardB, cardC], each: 0.1s) {
+      0s item : y 28 -> 0, opacity 0 -> 1 over 0.5s ease(outCubic)
+    }
+  }
+}

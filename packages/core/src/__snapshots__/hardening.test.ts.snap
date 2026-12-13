@@ -1,0 +1,667 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`located error snapshots > duplicate animated property 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Property "x" is animated twice in one declaration (line 1, column 60). Suggested fix: Combine it into a single transition.",
+  "suggestion": "Combine it into a single transition.",
+}
+`;
+
+exports[`located error snapshots > duplicate label 1`] = `
+{
+  "column": 53,
+  "line": 1,
+  "message": "Duplicate label "intro" (line 1, column 53). Suggested fix: Give each label in a timeline a unique name.",
+  "suggestion": "Give each label in a timeline a unique name.",
+}
+`;
+
+exports[`located error snapshots > duplicate rectangle property 1`] = `
+{
+  "column": 44,
+  "line": 1,
+  "message": "Duplicate property "w" (line 1, column 44). Suggested fix: Keep only one value for this property.",
+  "suggestion": "Keep only one value for this property.",
+}
+`;
+
+exports[`located error snapshots > duplicate scene object 1`] = `
+{
+  "column": 44,
+  "line": 1,
+  "message": "Duplicate scene object "card" (line 1, column 44). Suggested fix: Give each scene object a unique name.",
+  "suggestion": "Give each scene object a unique name.",
+}
+`;
+
+exports[`located error snapshots > duplicate spring parameter 1`] = `
+{
+  "column": 114,
+  "line": 1,
+  "message": "Duplicate spring parameter "stiffness" (line 1, column 114). Suggested fix: Specify each spring parameter once.",
+  "suggestion": "Specify each spring parameter once.",
+}
+`;
+
+exports[`located error snapshots > duplicate stagger object 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Stagger object names must be unique (line 1, column 60). Suggested fix: Remove duplicate object names from the list.",
+  "suggestion": "Remove duplicate object names from the list.",
+}
+`;
+
+exports[`located error snapshots > duplicate timeline 1`] = `
+{
+  "column": 37,
+  "line": 1,
+  "message": "Duplicate timeline "main" (line 1, column 37). Suggested fix: Give each timeline a unique name.",
+  "suggestion": "Give each timeline a unique name.",
+}
+`;
+
+exports[`located error snapshots > empty input 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Expected "scene"; found end of input (line 1, column 1). Suggested fix: Add the "scene" keyword here.",
+  "suggestion": "Add the "scene" keyword here.",
+}
+`;
+
+exports[`located error snapshots > empty loop 1`] = `
+{
+  "column": 36,
+  "line": 1,
+  "message": "A loop body must have positive duration (line 1, column 36). Suggested fix: Add an animation with a positive end time to the loop body.",
+  "suggestion": "Add an animation with a positive end time to the loop body.",
+}
+`;
+
+exports[`located error snapshots > empty stagger block 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "A stagger requires at least one object and one statement (line 1, column 60). Suggested fix: Add an object to the list and an animation to the block.",
+  "suggestion": "Add an object to the list and an animation to the block.",
+}
+`;
+
+exports[`located error snapshots > invalid fill endpoint type 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Invalid fill endpoint (line 1, column 60). Suggested fix: Use a color string such as #fff.",
+  "suggestion": "Use a color string such as #fff.",
+}
+`;
+
+exports[`located error snapshots > invalid hex color 1`] = `
+{
+  "column": 44,
+  "line": 1,
+  "message": "Invalid color literal "#12" (line 1, column 44). Suggested fix: Use #RGB, #RGBA, #RRGGBB, or #RRGGBBAA.",
+  "suggestion": "Use #RGB, #RGBA, #RRGGBB, or #RRGGBBAA.",
+}
+`;
+
+exports[`located error snapshots > invalid loop count 1`] = `
+{
+  "column": 65,
+  "line": 1,
+  "message": "Loop count must be a positive integer (line 1, column 65). Suggested fix: Use a whole number greater than zero or infinite.",
+  "suggestion": "Use a whole number greater than zero or infinite.",
+}
+`;
+
+exports[`located error snapshots > invalid numeric endpoint type 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Invalid x endpoint (line 1, column 60). Suggested fix: Use a numeric value for this property.",
+  "suggestion": "Use a numeric value for this property.",
+}
+`;
+
+exports[`located error snapshots > item outside stagger 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": ""item" can only be used inside a stagger block (line 1, column 60). Suggested fix: Declare a stagger block or use an explicit object name.",
+  "suggestion": "Declare a stagger block or use an explicit object name.",
+}
+`;
+
+exports[`located error snapshots > label inside loop 1`] = `
+{
+  "column": 46,
+  "line": 1,
+  "message": "Labels cannot be declared inside loops or stagger blocks (line 1, column 46). Suggested fix: Declare the label outside the loop or stagger block.",
+  "suggestion": "Declare the label outside the loop or stagger block.",
+}
+`;
+
+exports[`located error snapshots > label inside stagger 1`] = `
+{
+  "column": 66,
+  "line": 1,
+  "message": "Labels cannot be declared inside loops or stagger blocks (line 1, column 66). Suggested fix: Declare the label outside the loop or stagger block.",
+  "suggestion": "Declare the label outside the loop or stagger block.",
+}
+`;
+
+exports[`located error snapshots > malformed stagger list 1`] = `
+{
+  "column": 45,
+  "line": 1,
+  "message": "Expected stagger object name; found "]" (line 1, column 45). Suggested fix: Provide stagger object name here.",
+  "suggestion": "Provide stagger object name here.",
+}
+`;
+
+exports[`located error snapshots > missing animation arrow 1`] = `
+{
+  "column": 74,
+  "line": 1,
+  "message": "Expected "->"; found "1" (line 1, column 74). Suggested fix: Add "->" here.",
+  "suggestion": "Add "->" here.",
+}
+`;
+
+exports[`located error snapshots > missing animation duration 1`] = `
+{
+  "column": 79,
+  "line": 1,
+  "message": "Expected "over"; found "}" (line 1, column 79). Suggested fix: Add the "over" keyword here.",
+  "suggestion": "Add the "over" keyword here.",
+}
+`;
+
+exports[`located error snapshots > missing dimension separator 1`] = `
+{
+  "column": 15,
+  "line": 1,
+  "message": "Expected "x"; found "10" (line 1, column 15). Suggested fix: Add "x" here.",
+  "suggestion": "Add "x" here.",
+}
+`;
+
+exports[`located error snapshots > missing group closing brace 1`] = `
+{
+  "column": 80,
+  "line": 1,
+  "message": "Expected "}"; found end of input (line 1, column 80). Suggested fix: Add "}" here.",
+  "suggestion": "Add "}" here.",
+}
+`;
+
+exports[`located error snapshots > missing object argument separator 1`] = `
+{
+  "column": 43,
+  "line": 1,
+  "message": "Expected ")"; found "h" (line 1, column 43). Suggested fix: Add ")" here.",
+  "suggestion": "Add ")" here.",
+}
+`;
+
+exports[`located error snapshots > missing opening scene brace 1`] = `
+{
+  "column": 18,
+  "line": 1,
+  "message": "Expected "{"; found "timeline" (line 1, column 18). Suggested fix: Add "{" here.",
+  "suggestion": "Add "{" here.",
+}
+`;
+
+exports[`located error snapshots > missing scene closing brace 1`] = `
+{
+  "column": 36,
+  "line": 1,
+  "message": "Expected "}"; found end of input (line 1, column 36). Suggested fix: Add "}" here.",
+  "suggestion": "Add "}" here.",
+}
+`;
+
+exports[`located error snapshots > missing scene name 1`] = `
+{
+  "column": 7,
+  "line": 1,
+  "message": "Expected scene name; found "10" (line 1, column 7). Suggested fix: Provide scene name here.",
+  "suggestion": "Provide scene name here.",
+}
+`;
+
+exports[`located error snapshots > missing seconds suffix 1`] = `
+{
+  "column": 86,
+  "line": 1,
+  "message": "Expected the seconds unit "s" (line 1, column 86). Suggested fix: Add "s" after the time value, for example 0.5s.",
+  "suggestion": "Add "s" after the time value, for example 0.5s.",
+}
+`;
+
+exports[`located error snapshots > missing spring damping 1`] = `
+{
+  "column": 92,
+  "line": 1,
+  "message": "Spring stiffness and damping are required (line 1, column 92). Suggested fix: Provide both stiffness and damping.",
+  "suggestion": "Provide both stiffness and damping.",
+}
+`;
+
+exports[`located error snapshots > missing stagger interval 1`] = `
+{
+  "column": 85,
+  "line": 1,
+  "message": "Expected the seconds unit "s" (line 1, column 85). Suggested fix: Add "s" after the time value, for example 0.5s.",
+  "suggestion": "Add "s" after the time value, for example 0.5s.",
+}
+`;
+
+exports[`located error snapshots > missing timeline closing brace 1`] = `
+{
+  "column": 35,
+  "line": 1,
+  "message": "Expected "}"; found end of input (line 1, column 35). Suggested fix: Add "}" here.",
+  "suggestion": "Add "}" here.",
+}
+`;
+
+exports[`located error snapshots > missing timeline declaration 1`] = `
+{
+  "column": 20,
+  "line": 1,
+  "message": "A scene must contain at least one timeline (line 1, column 20). Suggested fix: Add a timeline block, for example timeline main { }.",
+  "suggestion": "Add a timeline block, for example timeline main { }.",
+}
+`;
+
+exports[`located error snapshots > missing width 1`] = `
+{
+  "column": 12,
+  "line": 1,
+  "message": "Expected scene width; found "x10" (line 1, column 12). Suggested fix: Provide scene width here.",
+  "suggestion": "Provide scene width here.",
+}
+`;
+
+exports[`located error snapshots > negative duration 1`] = `
+{
+  "column": 84,
+  "line": 1,
+  "message": "Expected duration; found "-" (line 1, column 84). Suggested fix: Provide duration here.",
+  "suggestion": "Provide duration here.",
+}
+`;
+
+exports[`located error snapshots > negative stagger interval 1`] = `
+{
+  "column": 82,
+  "line": 1,
+  "message": "Expected duration; found "-" (line 1, column 82). Suggested fix: Provide duration here.",
+  "suggestion": "Provide duration here.",
+}
+`;
+
+exports[`located error snapshots > nonfinite numeric literal 1`] = `
+{
+  "column": 72,
+  "line": 1,
+  "message": "Invalid number "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999" (line 1, column 72). Suggested fix: Use a finite decimal number.",
+  "suggestion": "Use a finite decimal number.",
+}
+`;
+
+exports[`located error snapshots > nonpositive spring stiffness 1`] = `
+{
+  "column": 92,
+  "line": 1,
+  "message": "Spring stiffness and damping must be positive (line 1, column 92). Suggested fix: Use positive values for both spring parameters.",
+  "suggestion": "Use positive values for both spring parameters.",
+}
+`;
+
+exports[`located error snapshots > relative loop reference 1`] = `
+{
+  "column": 70,
+  "line": 1,
+  "message": "Loop duration cannot be determined from a relative time reference (line 1, column 70). Suggested fix: Use absolute local times inside a loop.",
+  "suggestion": "Use absolute local times inside a loop.",
+}
+`;
+
+exports[`located error snapshots > self dependency cycle 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Cyclic time reference: card.end depends on itself (line 1, column 60). Suggested fix: Anchor one of these animations to an absolute time to break the cycle.",
+  "suggestion": "Anchor one of these animations to an absolute time to break the cycle.",
+}
+`;
+
+exports[`located error snapshots > trailing string escape 1`] = `
+{
+  "column": 33,
+  "line": 1,
+  "message": "Unterminated string literal (line 1, column 33). Suggested fix: Close the string with its opening quote.",
+  "suggestion": "Close the string with its opening quote.",
+}
+`;
+
+exports[`located error snapshots > unknown animation object 1`] = `
+{
+  "column": 36,
+  "line": 1,
+  "message": "Unknown animation target "missing" (line 1, column 36). Suggested fix: Declare this object in the scene or correct the target name.",
+  "suggestion": "Declare this object in the scene or correct the target name.",
+}
+`;
+
+exports[`located error snapshots > unknown easing 1`] = `
+{
+  "column": 92,
+  "line": 1,
+  "message": "Unknown easing "fast" (line 1, column 92). Suggested fix: Use one of: linear, inQuad, outQuad, inOutQuad, inCubic, outCubic, inOutCubic, inQuart, outQuart, inOutQuart, inExpo, outExpo, inOutExpo, inBack, outBack, inOutBack, or spring(...).",
+  "suggestion": "Use one of: linear, inQuad, outQuad, inOutQuad, inCubic, outCubic, inOutCubic, inQuart, outQuart, inOutQuart, inExpo, outExpo, inOutExpo, inBack, outBack, inOutBack, or spring(...).",
+}
+`;
+
+exports[`located error snapshots > unknown loop option 1`] = `
+{
+  "column": 68,
+  "line": 1,
+  "message": "Unknown loop option "forever" (line 1, column 68). Suggested fix: Use "yoyo" or omit the option.",
+  "suggestion": "Use "yoyo" or omit the option.",
+}
+`;
+
+exports[`located error snapshots > unknown object time boundary 1`] = `
+{
+  "column": 68,
+  "line": 1,
+  "message": "Unknown object boundary "middle" (line 1, column 68). Suggested fix: Use ".start" or ".end".",
+  "suggestion": "Use ".start" or ".end".",
+}
+`;
+
+exports[`located error snapshots > unknown object time reference 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Unknown object time reference "missing.end" (line 1, column 60). Suggested fix: Reference an object that has at least one animation in this timeline.",
+  "suggestion": "Reference an object that has at least one animation in this timeline.",
+}
+`;
+
+exports[`located error snapshots > unknown rectangle property 1`] = `
+{
+  "column": 44,
+  "line": 1,
+  "message": "Unknown object property "mystery" (line 1, column 44). Suggested fix: Use one of: x, y, w, h, width, height, radius, fill, opacity, scale, rotate, blur.",
+  "suggestion": "Use one of: x, y, w, h, width, height, radius, fill, opacity, scale, rotate, blur.",
+}
+`;
+
+exports[`located error snapshots > unknown spring parameter 1`] = `
+{
+  "column": 92,
+  "line": 1,
+  "message": "Unknown spring parameter (line 1, column 92). Suggested fix: Use stiffness and damping.",
+  "suggestion": "Use stiffness and damping.",
+}
+`;
+
+exports[`located error snapshots > unknown stagger object 1`] = `
+{
+  "column": 93,
+  "line": 1,
+  "message": "Unknown animation target "missing" (line 1, column 93). Suggested fix: Declare this object in the scene or correct the target name.",
+  "suggestion": "Declare this object in the scene or correct the target name.",
+}
+`;
+
+exports[`located error snapshots > unknown text property 1`] = `
+{
+  "column": 39,
+  "line": 1,
+  "message": "Unknown object property "fontz" (line 1, column 39). Suggested fix: Use one of: x, y, width, height, size, fill, opacity, scale, rotate, blur.",
+  "suggestion": "Use one of: x, y, width, height, size, fill, opacity, scale, rotate, blur.",
+}
+`;
+
+exports[`located error snapshots > unresolved label 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "Unknown timeline label "missing" (line 1, column 60). Suggested fix: Declare the label in this timeline before referencing it.",
+  "suggestion": "Declare the label in this timeline before referencing it.",
+}
+`;
+
+exports[`located error snapshots > unsupported animated property 1`] = `
+{
+  "column": 70,
+  "line": 1,
+  "message": "Unsupported animated property "color" (line 1, column 70). Suggested fix: Use one of: x, y, scale, rotate, opacity, fill, width, height, radius, blur.",
+  "suggestion": "Use one of: x, y, scale, rotate, opacity, fill, width, height, radius, blur.",
+}
+`;
+
+exports[`located error snapshots > unsupported shape kind 1`] = `
+{
+  "column": 33,
+  "line": 1,
+  "message": "Unsupported shape "circle" (line 1, column 33). Suggested fix: Use rect(...) in this version.",
+  "suggestion": "Use rect(...) in this version.",
+}
+`;
+
+exports[`located error snapshots > unterminated text string 1`] = `
+{
+  "column": 33,
+  "line": 1,
+  "message": "Unterminated string literal (line 1, column 33). Suggested fix: Close the string with its opening quote.",
+  "suggestion": "Close the string with its opening quote.",
+}
+`;
+
+exports[`located error snapshots > wrong scene keyword 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Expected "scene"; found "stage" (line 1, column 1). Suggested fix: Add the "scene" keyword here.",
+  "suggestion": "Add the "scene" keyword here.",
+}
+`;
+
+exports[`located error snapshots > zero scene width 1`] = `
+{
+  "column": 17,
+  "line": 1,
+  "message": "Scene dimensions must be positive (line 1, column 17). Suggested fix: Use positive width and height values.",
+  "suggestion": "Use positive width and height values.",
+}
+`;
+
+exports[`located error snapshots > zero-duration loop 1`] = `
+{
+  "column": 60,
+  "line": 1,
+  "message": "A loop body must have positive duration (line 1, column 60). Suggested fix: Add an animation with a positive end time to the loop body.",
+  "suggestion": "Add an animation with a positive end time to the loop body.",
+}
+`;
+
+exports[`typed input error snapshots > duplicate builder animated property 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Property "x" is animated twice in one declaration (line 1, column 1). Suggested fix: Keep one transition for each property in an animation.",
+  "suggestion": "Keep one transition for each property in an animation.",
+}
+`;
+
+exports[`typed input error snapshots > duplicate builder object 1`] = `
+{
+  "column": 3,
+  "line": 2,
+  "message": "Duplicate scene object "card" (line 2, column 3). Suggested fix: Give each scene object a unique name.",
+  "suggestion": "Give each scene object a unique name.",
+}
+`;
+
+exports[`typed input error snapshots > duplicate builder timeline 1`] = `
+{
+  "column": 3,
+  "line": 3,
+  "message": "Duplicate timeline "main" (line 3, column 3). Suggested fix: Give each timeline a unique name.",
+  "suggestion": "Give each timeline a unique name.",
+}
+`;
+
+exports[`typed input error snapshots > duplicate resolved nested stagger object 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Stagger object "card" is listed more than once after item resolution (line 1, column 1). Suggested fix: Use each resolved object only once in the stagger list.",
+  "suggestion": "Use each resolved object only once in the stagger list.",
+}
+`;
+
+exports[`typed input error snapshots > empty builder animation 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "An animation must contain at least one property (line 1, column 1). Suggested fix: Add a property transition to this animation.",
+  "suggestion": "Add a property transition to this animation.",
+}
+`;
+
+exports[`typed input error snapshots > empty builder stagger objects 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "A stagger requires at least one object and one statement (line 1, column 1). Suggested fix: Add an object to the list and an animation to the block.",
+  "suggestion": "Add an object to the list and an animation to the block.",
+}
+`;
+
+exports[`typed input error snapshots > empty builder stagger statements 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "A stagger requires at least one object and one statement (line 1, column 1). Suggested fix: Add an object to the list and an animation to the block.",
+  "suggestion": "Add an object to the list and an animation to the block.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder fill value 1`] = `
+{
+  "column": 3,
+  "line": 2,
+  "message": "Invalid initial value for object property "fill" (line 2, column 3). Suggested fix: Use a color string for fill.",
+  "suggestion": "Use a color string for fill.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder loop count 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Loop count must be a positive integer (line 1, column 1). Suggested fix: Use a whole number greater than zero.",
+  "suggestion": "Use a whole number greater than zero.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder object time offset 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Invalid object boundary time reference (line 1, column 1). Suggested fix: Use ".start" or ".end" with a finite seconds offset.",
+  "suggestion": "Use ".start" or ".end" with a finite seconds offset.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder scene dimensions 1`] = `
+{
+  "column": 3,
+  "line": 2,
+  "message": "Scene dimensions must be positive (line 2, column 3). Suggested fix: Use positive finite width and height values.",
+  "suggestion": "Use positive finite width and height values.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder spring values 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Spring stiffness and damping must be positive (line 1, column 1). Suggested fix: Use positive finite values for both spring parameters.",
+  "suggestion": "Use positive finite values for both spring parameters.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder stagger interval 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Stagger interval must be a non-negative finite duration (line 1, column 1). Suggested fix: Use a finite duration of zero or more seconds.",
+  "suggestion": "Use a finite duration of zero or more seconds.",
+}
+`;
+
+exports[`typed input error snapshots > invalid builder stagger offset 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Stagger offset must be a non-negative finite duration (line 1, column 1). Suggested fix: Use a finite offset of zero or more seconds.",
+  "suggestion": "Use a finite offset of zero or more seconds.",
+}
+`;
+
+exports[`typed input error snapshots > missing builder timeline 1`] = `
+{
+  "column": 3,
+  "line": 2,
+  "message": "A scene must contain at least one timeline (line 2, column 3). Suggested fix: Add a timeline to the scene.",
+  "suggestion": "Add a timeline to the scene.",
+}
+`;
+
+exports[`typed input error snapshots > negative builder absolute start 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Animation start time must be a non-negative finite number (line 1, column 1). Suggested fix: Use a finite absolute time of zero or more seconds.",
+  "suggestion": "Use a finite absolute time of zero or more seconds.",
+}
+`;
+
+exports[`typed input error snapshots > negative builder animation duration 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Animation duration must be a non-negative finite number (line 1, column 1). Suggested fix: Use a finite duration of zero or more seconds.",
+  "suggestion": "Use a finite duration of zero or more seconds.",
+}
+`;
+
+exports[`typed input error snapshots > unknown builder easing 1`] = `
+{
+  "column": 1,
+  "line": 1,
+  "message": "Unknown easing "unknown" (line 1, column 1). Suggested fix: Use one of: linear, inQuad, outQuad, inOutQuad, inCubic, outCubic, inOutCubic, inQuart, outQuart, inOutQuart, inExpo, outExpo, inOutExpo, inBack, outBack, inOutBack, or spring(...).",
+  "suggestion": "Use one of: linear, inQuad, outQuad, inOutQuad, inCubic, outCubic, inOutCubic, inQuart, outQuart, inOutQuart, inExpo, outExpo, inOutExpo, inBack, outBack, inOutBack, or spring(...).",
+}
+`;
+
+exports[`typed input error snapshots > unknown builder object property 1`] = `
+{
+  "column": 3,
+  "line": 2,
+  "message": "Unknown object property "mystery" (line 2, column 3). Suggested fix: Use one of: x, y, w, h, width, height, radius, fill, opacity, scale, rotate, blur.",
+  "suggestion": "Use one of: x, y, w, h, width, height, radius, fill, opacity, scale, rotate, blur.",
+}
+`;

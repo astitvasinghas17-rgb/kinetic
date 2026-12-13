@@ -1,0 +1,11 @@
+// Faithful example: animated width and opacity are supported by the current DSL.
+scene progress-bar 360x180 {
+  shape track = rect(x: 36, y: 82, w: 288, h: 12, radius: 6, fill: #e2e8f0)
+  shape fill = rect(x: 36, y: 82, w: 0, h: 12, radius: 6, fill: #4f46e5)
+  text caption = "BUILDING YOUR PREVIEW" (x: 36, y: 52, size: 12, fill: #334155)
+  text percent = "READY" (x: 36, y: 112, size: 11, fill: #64748b)
+  timeline main {
+    0s fill : width 0 -> 288 over 1.2s ease(inOutCubic)
+    0s percent : opacity 0.4 -> 1 over 0.4s
+  }
+}

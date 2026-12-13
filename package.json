@@ -1,0 +1,65 @@
+{
+  "name": "kinetic-motion-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "corepack pnpm -r build",
+    "test": "corepack pnpm build && node --expose-gc ./node_modules/vitest/vitest.mjs run",
+    "test:coverage": "corepack pnpm build && node --expose-gc ./node_modules/vitest/vitest.mjs run --coverage",
+    "bench": "vitest bench packages/core/src/runtime.bench.ts",
+    "test:visual": "corepack pnpm build && playwright test -c packages/render-canvas/playwright.config.ts",
+    "bench:renderer": "corepack pnpm build && node packages/render-canvas/run-benchmark.mjs",
+    "test:playground": "corepack pnpm build && playwright test -c apps/playground/playwright.config.ts",
+    "test:packed-smoke": "corepack pnpm build && node scripts/packed-smoke.mjs",
+    "demo": "node scripts/make-demo.mjs",
+    "dev:playground": "corepack pnpm --filter @kinetic-motion/playground dev",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "size:check": "corepack pnpm build && size-limit",
+    "release:version": "changeset version",
+    "release:publish": "changeset publish"
+  },
+  "size-limit": [
+    {
+      "name": "kinetic-motion ESM",
+      "path": "packages/core/dist/index.js",
+      "limit": "14 KB",
+      "gzip": true
+    },
+    {
+      "name": "kinetic-motion runtime ESM",
+      "path": "packages/core/dist/runtime-entry.js",
+      "limit": "8 KB",
+      "gzip": true
+    },
+    {
+      "name": "Canvas2D renderer ESM",
+      "path": "packages/render-canvas/dist/index.js",
+      "limit": "24 KB",
+      "gzip": true
+    }
+  ],
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/roboto": "5.2.6",
+    "@playwright/test": "1.55.1",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "fast-check": "^3.23.2",
+    "prettier": "^3.10.2",
+    "size-limit": "^14.3.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.12"
+  }
+}

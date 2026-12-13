@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipes — Kinetic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">Kinetic</a>
+      <nav aria-label="Main navigation">
+        <a href="./concepts.html">Concepts</a><a href="./dsl.html">DSL</a
+        ><a href="./api.html">JS API</a><a href="./cli.html">CLI</a
+        ><a href="./recipes.html">Recipes</a><a href="./how-it-works.html">How it works</a>
+      </nav>
+    </header>
+    <main class="content">
+      <p class="eyebrow">Recipes</p>
+      <h1>Patterns you can reuse.</h1>
+      <section>
+        <h2>1. Stagger a list entrance</h2>
+        <pre><code>stagger([rowA, rowB, rowC], each: 0.08s) {
+  0s item : opacity 0 -> 1, y 16 -> 0 over 0.3s ease(outCubic)
+}</code></pre>
+        <p>Each item starts 80 ms after the previous item; nested staggers add their offsets.</p>
+      </section>
+      <section>
+        <h2>2. Loop a spinner with yoyo</h2>
+        <pre><code>loop(infinite, yoyo) {
+  0s spinner : rotate 0 -> 360 over 0.8s ease(linear)
+}</code></pre>
+        <p>
+          Declare a timeline duration when you need to export a bounded slice of an infinite loop.
+        </p>
+      </section>
+      <section>
+        <h2>3. Add a spring settle</h2>
+        <pre><code>0s card : scale 0.85 -> 1 over 0.5s ease(spring(stiffness: 180, damping: 14))</code></pre>
+        <p>
+          Spring response is evaluated analytically, so seeking to any time does not depend on prior
+          frames.
+        </p>
+      </section>
+      <section>
+        <h2>4. Coordinate with a label</h2>
+        <pre><code>label reveal = 0.4s
+reveal title : opacity 0 -> 1 over 0.3s</code></pre>
+        <p>Labels provide named absolute timeline times and are included in serialized IR.</p>
+      </section>
+      <section>
+        <h2>5. Sample for reduced motion</h2>
+        <pre><code>import { sampleReducedMotionScene } from "kinetic-motion";
+const pose = sampleReducedMotionScene(ir);</code></pre>
+        <p>
+          Call the helper only after your application detects the user preference. Finite timelines
+          return their end pose; unbounded ones return their initial pose.
+        </p>
+      </section>
+      <section>
+        <h2>6. Export a deterministic sequence</h2>
+        <pre><code>kinetic export scene.kin --format png-sequence --fps 24 --duration 3s</code></pre>
+        <p>
+          Frame times are fixed fractions of the frame rate, so the sequence does not depend on
+          machine playback timing.
+        </p>
+      </section>
+      <p><a href="./index.html">← Documentation home</a></p>
+    </main>
+  </body>
+</html>

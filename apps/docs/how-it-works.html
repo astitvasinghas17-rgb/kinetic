@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How it works — Kinetic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">Kinetic</a>
+      <nav aria-label="Main navigation">
+        <a href="./concepts.html">Concepts</a><a href="./dsl.html">DSL</a
+        ><a href="./api.html">JS API</a><a href="./cli.html">CLI</a
+        ><a href="./recipes.html">Recipes</a><a href="./how-it-works.html">How it works</a>
+      </nav>
+    </header>
+    <main class="content">
+      <p class="eyebrow">Architecture</p>
+      <h1>From source text to pixels.</h1>
+      <ol class="pipeline">
+        <li>
+          <h2>Tokenizer and parser</h2>
+          <p>
+            A hand-written tokenizer records source locations. A recursive-descent parser builds a
+            typed syntax tree and reports located diagnostics with repair suggestions.
+          </p>
+        </li>
+        <li>
+          <h2>Compiler and IR</h2>
+          <p>
+            The compiler resolves references, validates timing and properties, and emits versioned
+            JSON IR. Loops are metadata; keyframes are not expanded for every iteration.
+          </p>
+        </li>
+        <li>
+          <h2>Sampler</h2>
+          <p>
+            At load time, the sampler builds typed property indexes. It binary-searches keyframe
+            starts and writes sampled values to typed arrays. The same IR and time always produce
+            the same state.
+          </p>
+        </li>
+        <li>
+          <h2>Scheduler</h2>
+          <p>
+            The scheduler advances playback using requestAnimationFrame or injected/fixed-step
+            drivers and emits lifecycle and label events. It does not change the pure sampler's
+            result.
+          </p>
+        </li>
+        <li>
+          <h2>Renderer</h2>
+          <p>
+            The Canvas2D renderer reads one sampled state and draws objects in declaration order. It
+            caches render-side state, image assets, and color strings without mutating the IR or
+            sample.
+          </p>
+        </li>
+      </ol>
+      <h2>Determinism guarantees</h2>
+      <p>
+        Sampling is time-addressed rather than history-addressed: previous play, pause, reverse, and
+        seek operations cannot affect <code>sampleScene(ir, t)</code>. Fixed-step scheduler APIs and
+        CLI frame-index sampling avoid wall-clock timing. Browser rasterization can still vary by
+        OS; Linux CI is the authoritative visual-baseline environment.
+      </p>
+      <p><a href="./index.html">← Documentation home</a></p>
+    </main>
+  </body>
+</html>

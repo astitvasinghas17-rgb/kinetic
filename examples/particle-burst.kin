@@ -1,0 +1,21 @@
+// Faithful example: timed position and opacity animations are supported.
+scene particle-burst 360x240 {
+  shape p0 = rect(x: 174, y: 114, w: 12, h: 12, radius: 6, fill: #22d3ee)
+  shape p1 = rect(x: 174, y: 114, w: 10, h: 10, radius: 5, fill: #a78bfa)
+  shape p2 = rect(x: 174, y: 114, w: 14, h: 14, radius: 7, fill: #f472b6)
+  shape p3 = rect(x: 174, y: 114, w: 9, h: 9, radius: 4, fill: #fbbf24)
+  shape p4 = rect(x: 174, y: 114, w: 11, h: 11, radius: 5, fill: #34d399)
+  shape p5 = rect(x: 174, y: 114, w: 13, h: 13, radius: 6, fill: #60a5fa)
+  shape p6 = rect(x: 174, y: 114, w: 8, h: 8, radius: 4, fill: #fb7185)
+  shape p7 = rect(x: 174, y: 114, w: 10, h: 10, radius: 5, fill: #c084fc)
+  timeline main {
+    0s p0 : x 174 -> 72, y 114 -> 38, opacity 1 -> 0 over 0.75s ease(outCubic)
+    0s p1 : x 174 -> 134, y 114 -> 28, opacity 1 -> 0 over 0.65s ease(outCubic)
+    0s p2 : x 174 -> 232, y 114 -> 42, opacity 1 -> 0 over 0.8s ease(outCubic)
+    0s p3 : x 174 -> 286, y 114 -> 92, opacity 1 -> 0 over 0.7s ease(outCubic)
+    0s p4 : x 174 -> 250, y 114 -> 180, opacity 1 -> 0 over 0.72s ease(outCubic)
+    0s p5 : x 174 -> 116, y 114 -> 198, opacity 1 -> 0 over 0.82s ease(outCubic)
+    0s p6 : x 174 -> 52, y 114 -> 148, opacity 1 -> 0 over 0.68s ease(outCubic)
+    0s p7 : x 174 -> 304, y 114 -> 42, opacity 1 -> 0 over 0.77s ease(outCubic)
+  }
+}

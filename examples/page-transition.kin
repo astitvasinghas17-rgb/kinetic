@@ -1,0 +1,17 @@
+// Faithful example: timed position transitions are supported; no input trigger is implied.
+scene page-transition 360x240 {
+  shape oldPage = rect(x: 0, y: 0, w: 360, h: 240, fill: #0f172a)
+  text oldTitle = "Overview" (x: 36, y: 42, size: 26, fill: #fff)
+  shape oldCard = rect(x: 36, y: 92, w: 288, h: 104, radius: 16, fill: #1e293b)
+  shape newPage = rect(x: 360, y: 0, w: 360, h: 240, fill: #eff6ff)
+  text newTitle = "Your next step" (x: 396, y: 42, size: 24, fill: #1e3a8a)
+  shape newCard = rect(x: 396, y: 92, w: 288, h: 104, radius: 16, fill: #bfdbfe)
+  timeline main {
+    0s oldPage : x 0 -> -360 over 0.55s ease(inOutCubic)
+    0s oldTitle : x 36 -> -324 over 0.55s ease(inOutCubic)
+    0s oldCard : x 36 -> -324 over 0.55s ease(inOutCubic)
+    0s newPage : x 360 -> 0 over 0.55s ease(inOutCubic)
+    0s newTitle : x 396 -> 36 over 0.55s ease(inOutCubic)
+    0s newCard : x 396 -> 36 over 0.55s ease(inOutCubic)
+  }
+}

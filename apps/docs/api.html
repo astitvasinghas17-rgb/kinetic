@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript API — Kinetic</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">Kinetic</a>
+      <nav aria-label="Main navigation">
+        <a href="./concepts.html">Concepts</a><a href="./dsl.html">DSL</a
+        ><a href="./api.html">JS API</a><a href="./cli.html">CLI</a
+        ><a href="./recipes.html">Recipes</a><a href="./how-it-works.html">How it works</a>
+      </nav>
+    </header>
+    <main class="content">
+      <p class="eyebrow">JavaScript API</p>
+      <h1>Compile once, sample many times.</h1>
+      <h2>Compiler</h2>
+      <pre><code>import { compileScene, parseScene } from "kinetic-motion";
+const ir = compileScene(source);
+const syntaxTree = parseScene(source);</code></pre>
+      <p>
+        <code>compileScene</code> accepts DSL source or a parsed syntax tree and returns
+        JSON-serializable versioned IR.
+      </p>
+      <h2>Typed builder</h2>
+      <pre><code>import { absoluteTime, animateAt, scene } from "kinetic-motion";
+
+const ir = scene("demo", 640, 360)
+  .shape("card", { x: 0, y: 20, w: 120, h: 80, fill: "#6246ea" })
+  .timeline("main", [
+    animateAt(absoluteTime(0), "card", { x: [0, 300], opacity: [0, 1] }, 0.8),
+  ])
+  .compile();</code></pre>
+      <h2>Sampler</h2>
+      <pre><code>import { createSceneSampler, sampleScene } from "kinetic-motion";
+
+const frame = sampleScene(ir, 0.4);
+const sampler = createSceneSampler(ir, "main");
+const reusable = sampler.createState();
+sampler.sampleInto(0.4, reusable);</code></pre>
+      <h2>Scheduler</h2>
+      <p>
+        <code>createTimelineScheduler(ir, { fixedTimestepSeconds })</code> exposes play, pause,
+        seek, reverse, speed, and lifecycle/label events. Inject a <code>FrameDriver</code> or call
+        fixed-step methods for deterministic hosts.
+      </p>
+      <h2>Canvas2D</h2>
+      <p>
+        Install <code>kinetic-motion-render-canvas</code>, create a renderer with
+        <code>createCanvasRenderer(canvas, ir)</code>, and pass sampled states to
+        <code>render(state)</code>. It supports HTMLCanvasElement and OffscreenCanvas.
+      </p>
+      <p><a href="./index.html">← Documentation home</a></p>
+    </main>
+  </body>
+</html>

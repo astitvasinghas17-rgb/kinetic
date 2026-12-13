@@ -1,0 +1,10 @@
+// Workaround: this is a timed spring entrance; pointer/hover triggers are not supported.
+scene spring-card 360x240 {
+  shape shadow = rect(x: 78, y: 76, w: 204, h: 112, radius: 20, fill: #cbd5e1, opacity: 0.45)
+  shape card = rect(x: 72, y: 64, w: 204, h: 112, radius: 20, fill: #312e81, scale: 1)
+  text heading = "SPRING RESPONSE" (x: 100, y: 92, size: 11, fill: #c4b5fd)
+  text caption = "Feels alive." (x: 100, y: 118, size: 24, fill: #fff)
+  timeline main {
+    0s card : scale 0.92 -> 1.06, y 72 -> 64 over 0.55s ease(spring(stiffness: 180, damping: 14))
+  }
+}
