@@ -1,6 +1,6 @@
 {
   "name": "kinetic-motion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dependency-free parser and compiler for the Kinetic motion engine",
   "repository": {
     "type": "git",

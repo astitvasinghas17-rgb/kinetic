@@ -1,6 +1,6 @@
 {
   "name": "kinetic-motion-render-canvas",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Canvas2D renderer for Kinetic scenes",
   "repository": {
     "type": "git",
